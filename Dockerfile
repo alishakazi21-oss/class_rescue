@@ -2,7 +2,7 @@
 FROM node:22-alpine AS client-builder
 WORKDIR /app/client
 COPY client/package*.json ./
-RUN npm ci
+RUN npm config set fetch-retries 5 && npm ci --no-audit --no-fund
 COPY client/ ./
 RUN npm run build
 
@@ -11,7 +11,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 
 COPY server/package*.json ./server/
-RUN npm --prefix server ci --omit=dev
+RUN npm config set fetch-retries 5 && npm --prefix server ci --omit=dev --no-audit --no-fund
 
 COPY server/ ./server/
 COPY --from=client-builder /app/client/dist ./client/dist
