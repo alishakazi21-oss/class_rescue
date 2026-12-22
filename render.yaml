@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: classrescue
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix client install && npm --prefix client run build && npm --prefix server install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production

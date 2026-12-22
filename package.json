@@ -6,5 +6,9 @@
     "test": "npm --prefix server test",
     "build": "npm --prefix client run build",
     "start": "npm --prefix server start"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
   }
 }

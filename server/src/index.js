@@ -111,6 +111,10 @@ if (fs.existsSync(clientDist)) {
   });
 }
 
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`ClassRescue backend running on http://0.0.0.0:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`ClassRescue backend running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+export default app;
