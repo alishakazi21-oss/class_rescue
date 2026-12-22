@@ -2,6 +2,7 @@
   "name": "classrescue",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "test": "npm --prefix server test",
     "build": "npm --prefix client run build",
