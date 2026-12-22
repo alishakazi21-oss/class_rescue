@@ -17,3 +17,7 @@ client/dist/
 Thumbs.db
 .cursor/
 *.log
+
+.vercel
+
+.vercel/
